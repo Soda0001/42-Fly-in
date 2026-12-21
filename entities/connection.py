@@ -6,14 +6,11 @@ class Connection:
             self,
             hub1: Hub,
             hub2: Hub,
-            max_link_capacity: int | None = None
+            max_link_capacity: int = 1
     ) -> None:
         self._hub1 = hub1
         self._hub2 = hub2
-        if max_link_capacity is not None:
-            self._max_link_capacity = max_link_capacity
-        else:
-            self._max_link_capacity = 1
+        self._max_link_capacity = max_link_capacity
 
     def get_hub1(self) -> Hub:
         return self._hub1
