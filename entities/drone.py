@@ -18,3 +18,6 @@ class Drone:
 
     def set_current_hub(self, current_hub: Hub) -> None:
         self._current_hub = current_hub
+
+    def fly_to(self, hub_to_fly: Hub) -> None:
+        self.set_current_hub(hub_to_fly)
