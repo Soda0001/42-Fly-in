@@ -71,3 +71,4 @@ class Hub:
 
     def add_connection(self, hub: Hub) -> None:
         self._connections.append(hub)
+        hub._connections.append(self)
