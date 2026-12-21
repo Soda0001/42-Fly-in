@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 from .zones.zone import Zone
 
@@ -11,7 +12,7 @@ class Hub:
             color: int,
             max_drones: int,
             zone_type: Zone | None = None,
-            connections: list[Hub] | None = None
+            neighbors: list[Hub] | None = None
     ) -> None:
 
         self._name = name
@@ -25,10 +26,10 @@ class Hub:
         else:
             self._zone_type = Zone()
 
-        if connections is not None:
-            self._connections = connections
+        if neighbors is not None:
+            self._neighbors = neighbors
         else:
-            self._connections = []
+            self._neighbors = []
 
     def get_name(self) -> str:
         return self._name
@@ -66,9 +67,9 @@ class Hub:
     def set_max_drones(self, max_drones: int) -> None:
         self._max_drones = max_drones
 
-    def get_connections(self) -> list[Hub]:
-        return self._connections
+    def get_neighbors(self) -> list[Hub]:
+        return self._neighbors
 
-    def add_connection(self, hub: Hub) -> None:
-        self._connections.append(hub)
-        hub._connections.append(self)
+    def add_neighbor(self, hub: Hub) -> None:
+        self._neighbors.append(hub)
+        hub._neighbors.append(self)
